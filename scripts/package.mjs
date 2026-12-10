@@ -6,6 +6,9 @@ import { createHash } from 'node:crypto';
 const root = path.resolve(import.meta.dirname, '..');
 requireCleanSource(root);
 const pkg = JSON.parse(await readFile(path.join(root, 'package.json')));
+// ZIP stores a wall-clock timestamp. fflate reads local Date fields, so pin
+// this packaging process to UTC to make archive bytes independent of the host.
+process.env.TZ = 'UTC';
 const date = new Date(Number(process.env.SOURCE_DATE_EPOCH || 1796688000) * 1000);
 const files = {};
 async function collect(directory, prefix) {

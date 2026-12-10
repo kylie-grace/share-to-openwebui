@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Make ZIP timestamps independent of the build machine's time zone. Version 0.5.1's Linux and Windows builds contain identical files, but their ZIP metadata differs. Published 0.5.1 assets and checksums are retained unchanged.
+
 ## 0.5.1 — 2026-12-10
 
 - First public GitHub release, with source, issues and releases links in Help and the approved repository as the extension homepage.
