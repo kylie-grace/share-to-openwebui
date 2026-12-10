@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.5.1 — 2026-12-10
+
+- First public GitHub release, with source, issues and releases links in Help and the approved repository as the extension homepage.
+- Codex attribution in the clean public history and README. Internal development notes, credentials and private history stay outside the public export.
+- Strengthened public-source checks and regression coverage for export privacy and author identity; refreshed versioned screenshots.
+- Capture, generation, settings, permissions and installation identity remain unchanged from 0.5.0.
+
 ## 0.5.0 — 2026-12-09
 
 - First-run connection panel explains the prerequisites and opens Settings; unconfigured users do not trigger page extraction.

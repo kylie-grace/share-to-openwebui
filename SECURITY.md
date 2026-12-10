@@ -10,6 +10,6 @@ The [privacy policy](docs/PRIVACY.md) describes handling and retention in full. 
 
 Captured content is untrusted. Plain-text preview and separate prompt boundaries prevent extension-side execution; they cannot guarantee that a model ignores prompt injection. The extension disables tools and external-action features. Server-defined filters, pipes, integrations and retention policies remain under the server administrator's control.
 
-If you find a vulnerability, use the hosting platform's private vulnerability-reporting feature when available, or contact the maintainer privately. Do not post credentials, real messages, private server addresses or exploitable account details in a public issue. A minimal synthetic reproduction is preferred. Revoke any exposed API key in Open WebUI.
+If you find a vulnerability, [report it privately through GitHub](https://github.com/kylie-grace/share-to-openwebui/security/advisories/new). Do not post credentials, real messages, private server addresses or exploitable account details in a public issue. A minimal synthetic reproduction is preferred. Revoke any exposed API key in Open WebUI.
 
 Only the latest release receives fixes. Compatibility is documented in [the testing report](docs/TESTING.md); other Open WebUI versions require validation.

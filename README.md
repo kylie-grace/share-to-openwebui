@@ -1,4 +1,4 @@
-![Share to Open WebUI — your content, your server](docs/images/v0.5.0/banner.svg)
+![Share to Open WebUI — your content, your server](docs/images/v0.5.1/banner.svg)
 
 # Share to Open WebUI
 
@@ -6,13 +6,15 @@
 
 Built for Brave and Chromium. Manifest V3 · Vanilla JavaScript · MIT · No telemetry.
 
+[Download the extension](https://github.com/kylie-grace/share-to-openwebui/releases/latest) · [Report an issue](https://github.com/kylie-grace/share-to-openwebui/issues) · [Privacy policy](docs/PRIVACY.md)
+
 Created with [Codex](https://github.com/codex), with product direction and acceptance testing by the maintainer. Agent-authored implementation, documentation and release preparation are credited to Codex; third-party code retains its original notices.
 
 Requires an existing Open WebUI server, a personal API key and an available model. The **? Help** button includes setup, troubleshooting, privacy and version details, and works offline.
 
-<p><img src="docs/images/v0.5.0/popup-light.png" width="390" alt="Version 0.5.0 black-and-white light popup showing a synthetic Gmail thread, Expand thread and Model & extras"> <img src="docs/images/v0.5.0/popup-dark.png" width="390" alt="Version 0.5.0 black-and-white dark popup"></p>
+<p><img src="docs/images/v0.5.1/popup-light.png" width="390" alt="Version 0.5.1 black-and-white light popup showing a synthetic Gmail thread, Expand thread and Model & extras"> <img src="docs/images/v0.5.1/popup-dark.png" width="390" alt="Version 0.5.1 black-and-white dark popup"></p>
 
-*Version 0.5.0: black-and-white light and dark themes. Production interface rendered in Brave with synthetic demo content. No private account, server or captured email is shown.*
+*Version 0.5.1: black-and-white light and dark themes. Production interface rendered in Brave with synthetic demo content. No private account, server or captured email is shown.*
 
 ## From page to conversation
 
@@ -26,13 +28,13 @@ You can open the saved conversation from the popup, or have it open automaticall
 
 <details><summary>See model and attachment options</summary>
 
-<img src="docs/images/v0.5.0/share-options.png" width="350" alt="Other model dropdown and optional screenshot; Include attachments reveals an unchecked-by-default checklist with one explicitly selected synthetic file">
+<img src="docs/images/v0.5.1/share-options.png" width="350" alt="Other model dropdown and optional screenshot; Include attachments reveals an unchecked-by-default checklist with one explicitly selected synthetic file">
 
 </details>
 
 ## Install
 
-Download the versioned **extension ZIP** from this repository's Releases, extract it to a permanent location, and choose **Load unpacked** at `brave://extensions` with Developer mode enabled. Select the enclosed `share-to-openwebui` folder, then pin the extension.
+Download the versioned **extension ZIP** (`share-to-openwebui-VERSION.zip`) from [Releases](https://github.com/kylie-grace/share-to-openwebui/releases/latest), extract it to a permanent location, and choose **Load unpacked** at `brave://extensions` with Developer mode enabled. Select the enclosed `share-to-openwebui` folder, then pin the extension. The source and store-candidate ZIPs are separate developer artifacts.
 
 Open Settings, enter your Open WebUI URL and personal API key, click **Connect & refresh models**, approve access to that server, select a default model, and save. That's it. No Node.js, Python, Git or build tools are needed to use the release.
 
@@ -40,7 +42,7 @@ The same package is prepared for Windows and macOS. See the [installation, confi
 
 <details><summary>See the connection and settings screen</summary>
 
-![Version 0.5.0 monochrome settings with an example server, hidden demo key and dynamic models](docs/images/v0.5.0/settings.png)
+![Version 0.5.1 monochrome settings with an example server, hidden demo key and dynamic models](docs/images/v0.5.1/settings.png)
 
 </details>
 
@@ -48,9 +50,9 @@ The same package is prepared for Windows and macOS. See the [installation, confi
 
 <details><summary>New here? See first-run setup and offline Help</summary>
 
-<img src="docs/images/v0.5.0/first-run.png" width="390" alt="First-run setup with one Set up connection button; no content captured before configuration">
+<img src="docs/images/v0.5.1/first-run.png" width="390" alt="First-run setup with one Set up connection button; no content captured before configuration">
 
-![Bundled Help with connection steps and version information](docs/images/v0.5.0/help.png)
+![Bundled Help with connection steps and version information](docs/images/v0.5.1/help.png)
 
 </details>
 

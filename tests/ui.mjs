@@ -6,6 +6,7 @@ import { readFile, mkdir, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import http from 'node:http';
 import assert from 'node:assert/strict';
+import { projectLinks } from '../src/publication.js';
 const root = path.resolve(import.meta.dirname, '..');
 const version = JSON.parse(await readFile(path.join(root, 'package.json'))).version;
 const imageDirectory = path.join(root, 'docs/images', `v${version}`);
@@ -144,10 +145,16 @@ try {
   await help.locator('#privacy-policy h3').first().waitFor();assert.equal(await help.locator('#version').textContent(),'Version '+version);
   await help.setViewportSize({width:900,height:900});await help.screenshot({path:path.join(imageDirectory,'help.png')});
   assert.ok(await help.locator('#privacy-policy').textContent().then(text=>text.includes('external AI providers')&&text.includes('HTTP exposes')));
-  assert.ok(await help.locator('#project-links').isHidden());assert.equal(await help.locator('a[href*="github.com"]').count(),0,'No invented public repository link');
+  const links=projectLinks();
+  if(links){
+    assert.ok(await help.locator('#project-links').isVisible());
+    for(const [id,url] of [['source-link',links.repository],['issues-link',links.issues],['releases-link',links.releases]])assert.equal(await help.locator('#'+id).getAttribute('href'),url);
+  }else{
+    assert.ok(await help.locator('#project-links').isHidden());assert.equal(await help.locator('a[href*="github.com"]').count(),0,'No invented public repository link');
+  }
   await help.getByRole('button',{name:'Open settings',exact:true}).click();assert.ok(await help.evaluate(()=>demo.openedSettings));
   assert.ok(helpRequests.every(url=>new URL(url).hostname==='127.0.0.1'),'Help makes no server/third-party requests');context.off('request',observeHelp);await help.close();
-  results.push('Bundled Help/version/privacy opens from popup, opens Settings and works with no external requests or guessed repository links');
+  results.push('Bundled Help/version/privacy opens from popup, opens Settings and shows only approved project links without making external requests');
   await page.setViewportSize({width:900,height:900});await page.goto(base+'/options.html');await page.waitForFunction(()=>document.querySelector('#server').value);
   await page.locator('#connect').click();assert.ok(await page.locator('#server').isDisabled());assert.ok(await page.locator('#save').isDisabled());
   await page.waitForFunction(()=>document.querySelector('#connection').textContent.includes('2 models'));

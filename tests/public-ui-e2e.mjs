@@ -2,6 +2,7 @@
 // first-run checks temporarily clear settings in the isolated profile, then restore.
 import {chromium} from 'playwright-core';import {bravePath} from './browser-path.mjs';
 import {readFile,writeFile} from 'node:fs/promises';import path from 'node:path';import http from 'node:http';import assert from 'node:assert/strict';
+import {projectLinks} from '../src/publication.js';
 const root=path.resolve(import.meta.dirname,'..'),id='abfkpgcgdhbjgbbpllblaajaokehlgjf';
 process.env.TEMP=process.env.TMP=process.env.TMPDIR=path.join(root,'temp');
 const server=http.createServer(async(req,res)=>{res.writeHead(200,{'Content-Type':'text/html'});res.end(await readFile(path.join(root,'tests/fixtures/article.html')));});
@@ -19,7 +20,8 @@ try{
  console.log('READY_NATIVE_HELP: open the pinned extension popup and click the question-mark Help link.');
  const help=await until(()=>context.pages().find(page=>page.url()===`chrome-extension://${id}/help.html`));
  await help.locator('#privacy-policy h3').first().waitFor();const manifestVersion=await help.evaluate(()=>chrome.runtime.getManifest().version);
- assert.equal(await help.locator('#version').textContent(),'Version '+manifestVersion);assert.ok(await help.locator('#project-links').isHidden());
+ assert.equal(await help.locator('#version').textContent(),'Version '+manifestVersion);
+ const links=projectLinks();if(links){assert.ok(await help.locator('#project-links').isVisible());assert.equal(await help.locator('#source-link').getAttribute('href'),links.repository);}else assert.ok(await help.locator('#project-links').isHidden());
  assert.ok((await help.locator('#privacy-policy').textContent()).includes('external AI providers'));pass('Native installed toolbar opens bundled Help with correct version and full privacy policy');
  const worker=context.serviceWorkers().find(worker=>worker.url()===`chrome-extension://${id}/background.js`);let captures=0;
  await worker.evaluate(()=>{globalThis.originalCaptureAPI=chrome.scripting.executeScript;globalThis.publicUICaptureCalls=0;chrome.scripting.executeScript=async(...args)=>{globalThis.publicUICaptureCalls++;return globalThis.originalCaptureAPI(...args);};});

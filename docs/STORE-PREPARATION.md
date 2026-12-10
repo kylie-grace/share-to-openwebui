@@ -1,6 +1,6 @@
 # Chrome Web Store preparation
 
-Prepared 9 December 2026. This is a submission worksheet, not a statement of store approval. No developer account, store item, public website or GitHub repository has been created by this preparation.
+Updated 10 December 2026. This is a submission worksheet, not a statement of store approval. The [public GitHub repository](https://github.com/kylie-grace/share-to-openwebui) is approved for source, support and releases. No store developer account, item, upload or publication is claimed.
 
 ## Product and listing draft
 
@@ -39,8 +39,8 @@ The [privacy policy](PRIVACY.md) is generated from `src/privacy.js`, the same te
 
 Before any store submission:
 
-1. Verify the update on the work machine and authorize the downstream repository/publication. Choose the real support/repository destination. Set `src/publication.js` only after the public GitHub repository exists and is approved; build then adds its homepage and Help source/issues/release links. Empty metadata uses offline Help and the download-page support instructions, never an invented or private forge URL.
-2. Provide a publicly accessible, accurate privacy-policy URL and support contact/site. A private GitHub repository alone is insufficient for public support and policy URLs. Review the policy under the publisher's actual identity and practices. No support email or legal identity is invented here.
+1. The owner has verified workplace use and authorized the public downstream repository. `src/publication.js` uses the approved real GitHub destination for the homepage and Help source/issues/releases links. Recheck those links in the final store build; never bundle a private forge URL.
+2. The [public privacy policy](https://github.com/kylie-grace/share-to-openwebui/blob/main/docs/PRIVACY.md) and [support tracker](https://github.com/kylie-grace/share-to-openwebui/issues) are available through GitHub. Recheck anonymous access and review the policy under the publisher's actual identity and practices before submission. No support email or legal identity is invented here.
 3. Resolve secure transport for the store build. The current unpacked extension deliberately supports user-configured HTTP servers under the original requirements, and warns that HTTP exposes keys/content. Google's user-data guidance requires secure transmission using modern cryptography. Do not submit this as an HTTPS-only build or claim full store compliance. Decide and implement a store transport policy, verify any local-only exception with the policy, and test it before submission. This pass preserves existing HTTP compatibility.
 4. Register/verify the actual publisher account and any required account/security/trader details through the dashboard. The owner handles credentials, registration/payment and publication approvals.
 5. Test current Chrome itself, the work Mac and managed-browser installation policy, plus a supported-server matrix beyond 0.12.3. Verify real non-sensitive Gmail cards/downloads, accessibility and failure recovery. Reviewers may need a separate synthetic demo account/server; never supply the homelab key, private infrastructure or actual messages.

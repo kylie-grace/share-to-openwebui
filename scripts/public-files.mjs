@@ -10,5 +10,5 @@ export function requireCleanSource(root) {
 }
 export function publicFileBytes(root,file) {
   // Git's canonical bytes avoid platform-dependent working-tree line endings.
-  return execFileSync('git',['cat-file','blob',`HEAD:${file}`],{cwd:root,maxBuffer:16*1024*1024});
+  return execFileSync('git',['cat-file','blob',`HEAD:${file}`],{cwd:root,maxBuffer:16*1024*1024,stdio:['ignore','pipe','pipe']});
 }

@@ -1,6 +1,6 @@
-// Set only after the maintainer has approved and created the public repository.
+// Approved by the maintainer after creating the public downstream repository.
 // Private forge addresses must never be bundled in a portable release.
-export const repositoryUrl = '';
+export const repositoryUrl = 'https://github.com/kylie-grace/share-to-openwebui';
 
 export function projectLinks(value = repositoryUrl) {
   if (!value) return null;
