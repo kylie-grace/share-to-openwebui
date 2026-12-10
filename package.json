@@ -1,0 +1,37 @@
+{
+  "name": "share-to-openwebui",
+  "version": "0.5.0",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "test": "node --test tests/*.test.mjs",
+    "test:brave": "node tests/brave.mjs",
+    "test:extract": "node tests/extraction.mjs",
+    "test:gmail": "node tests/gmail-expand.mjs",
+    "test:attachments": "node tests/gmail-attachments.mjs",
+    "test:extras-e2e": "node tests/extras-e2e.mjs",
+    "test:uploads-e2e": "node tests/uploads-e2e.mjs",
+    "test:gmail-e2e": "node tests/gmail-status-e2e.mjs",
+    "test:ui": "node tests/ui.mjs",
+    "test:public-ui": "node tests/public-ui-e2e.mjs",
+    "reload:installed": "node scripts/reload-installed.mjs",
+    "audit:public": "node scripts/audit-public.mjs",
+    "export:public": "node scripts/export-public.mjs",
+    "verify:package": "node scripts/verify-package.mjs",
+    "test:e2e": "node tests/brave-e2e.mjs",
+    "test:lifecycle": "node tests/lifecycle.mjs",
+    "test:server": "node tests/real-api.mjs",
+    "probe": "node scripts/probe.mjs",
+    "package": "node scripts/package.mjs"
+  },
+  "dependencies": {
+    "defuddle": "0.19.13"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.1",
+    "fflate": "0.8.4",
+    "playwright-core": "1.65.2"
+  }
+}

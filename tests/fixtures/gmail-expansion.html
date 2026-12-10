@@ -1,0 +1,22 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Synthetic long thread - Gmail</title><style>body{font:16px system-ui;padding:24px}.adn{border-bottom:1px solid #ddd;padding:8px}[hidden]{display:none!important}</style></head><body>
+<nav>UNRELATED_INBOX</nav>
+<main role="main" hidden><h2 class="hP">Unrelated hidden thread</h2><button aria-label="Expand all" onclick="fixture.dangerClicks++">Wrong thread</button></main>
+<main role="main" id="thread"><h2 class="hP">Synthetic long garden thread</h2><div role="toolbar"><button id="native-expand" aria-label="Expand all" data-tooltip="Expand all (;)" type="button">Expand all</button><button id="wrong-action" aria-label="Delete" onclick="fixture.dangerClicks++">Delete</button></div><div id="messages"></div>
+<div contenteditable="true" role="textbox" id="draft">UNSENT_SYNTHETIC_DRAFT</div></main>
+<div role="dialog"><div contenteditable="true" role="textbox">UNRELATED_FLOATING_DRAFT</div><button aria-label="Expand all" onclick="fixture.dangerClicks++">Wrong compose</button></div>
+<script>
+window.fixture={expandClicks:0,collapseClicks:0,dangerClicks:0};
+for(let i=1;i<=80;i++){
+ const message=document.createElement('div');message.className='adn';message.dataset.messageId='synthetic-'+i;
+ message.innerHTML='<span class="gD" email="author@example.test">Example author</span><div class="a3s" '+(i>2?'hidden':'')+'><p>MESSAGE-'+i+'-SYNTHETIC</p><blockquote hidden>HIDDEN_QUOTE_'+i+'</blockquote>'+(i===1?'<button aria-label="Expand all" onclick="fixture.dangerClicks++">Untrusted body control</button>':'')+'</div>';
+ document.querySelector('#messages').append(message);
+}
+document.querySelector('#native-expand').onclick=event=>{
+ const button=event.currentTarget;
+ if(button.getAttribute('aria-label')==='Collapse all'){fixture.collapseClicks++;return;}
+ fixture.expandClicks++;button.setAttribute('aria-label','Collapse all');button.setAttribute('data-tooltip','Collapse all (:)');
+ document.querySelector('#thread').setAttribute('aria-busy','true');
+ setTimeout(()=>document.querySelectorAll('.a3s').forEach((body,i)=>{if(i<40)body.hidden=false;}),100);
+ setTimeout(()=>{document.querySelectorAll('.a3s').forEach(body=>{body.hidden=false;});document.querySelector('#thread').removeAttribute('aria-busy');},900);
+};
+</script></body></html>

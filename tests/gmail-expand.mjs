@@ -1,0 +1,38 @@
+import { chromium } from 'playwright-core';
+import { bravePath } from './browser-path.mjs';
+import { readFile, mkdir, writeFile } from 'node:fs/promises';
+import path from 'node:path';
+import assert from 'node:assert/strict';
+const root=path.resolve(import.meta.dirname,'..');
+for(const dir of ['temp','test-results','private/gmail-expansion-profile','cache/gmail-expansion'])await mkdir(path.join(root,dir),{recursive:true});
+process.env.TEMP=process.env.TMP=process.env.TMPDIR=path.join(root,'temp');
+const context=await chromium.launchPersistentContext(path.join(root,'private/gmail-expansion-profile'),{executablePath:bravePath(),headless:true,args:[`--disk-cache-dir=${path.join(root,'cache/gmail-expansion')}`,'--no-first-run']});
+const results=[],pass=name=>{results.push(name);console.log('PASS',name);};
+try{
+ const page=await context.newPage();
+ await page.route('**/*',async route=>route.fulfill({contentType:'text/html',body:await readFile(path.join(root,'tests/fixtures/gmail-expansion.html'),'utf8')}));
+ const open=async()=>{await page.goto('about:blank');await page.goto('https://mail.google.com/mail/u/0/#synthetic-long-thread');await page.addScriptTag({path:path.join(root,'dist/share-to-openwebui/capture.js')});};
+ await open();
+ const before=await page.evaluate(()=>shareToOpenWebUICapture('markdown'));assert.equal(before.messageCount,2);assert.ok(!before.markdown.includes('MESSAGE-80-SYNTHETIC'));
+ const expansion=await page.evaluate(()=>shareToOpenWebUIExpandGmailThread());assert.equal(expansion.messageCount,80);
+ const captured=await page.evaluate(()=>shareToOpenWebUICapture('markdown'));assert.equal(captured.messageCount,80);
+ for(let i=1;i<=80;i++)assert.ok(captured.markdown.includes(`MESSAGE-${i}-SYNTHETIC`),`Message ${i} included`);
+ for(const value of ['HIDDEN_QUOTE','UNRELATED_INBOX','UNRELATED_FLOATING_DRAFT'])assert.ok(!captured.markdown.replaceAll('\\_','_').includes(value));
+ assert.ok(captured.markdown.indexOf('MESSAGE-1-SYNTHETIC')<captured.markdown.indexOf('MESSAGE-80-SYNTHETIC'));
+ assert.equal(await page.locator('#draft').textContent(),'UNSENT_SYNTHETIC_DRAFT');
+ assert.deepEqual(await page.evaluate(()=>fixture),{expandClicks:1,collapseClicks:0,dangerClicks:0});pass('80-message delayed expansion, ordering, quotes/other-view exclusion and unchanged draft');
+ await page.locator('#native-expand').evaluate(button=>button.setAttribute('data-tooltip','Expand all'));
+ assert.ok((await page.evaluate(()=>shareToOpenWebUIExpandGmailThread())).alreadyExpanded);
+ assert.deepEqual(await page.evaluate(()=>fixture),{expandClicks:1,collapseClicks:0,dangerClicks:0});pass('Already expanded thread never clicks Collapse all');
+ await open();await page.locator('#native-expand').evaluate(button=>button.remove());
+ const missing=await page.evaluate(async()=>{try{await shareToOpenWebUIExpandGmailThread();return '';}catch(e){return e.message;}});
+ assert.match(missing,/Expand all control was not found/);assert.equal(await page.evaluate(()=>fixture.dangerClicks),0);pass('Missing native control fails safely; fake message/compose/hidden-thread controls are never clicked');
+ await open();await page.locator('h2.hP').evaluateAll(elements=>elements.forEach(element=>element.remove()));
+ await page.locator('.a3s').first().evaluate(body=>body.insertAdjacentHTML('afterbegin','<h2 class="hP">Untrusted message subject impersonation</h2>'));
+ await assert.rejects(page.evaluate(()=>shareToOpenWebUIExpandGmailThread()),/Open a Gmail thread first/);assert.equal(await page.evaluate(()=>fixture.expandClicks),0);pass('Inbox or absent thread refuses expansion');
+ await open();await page.locator('#native-expand').evaluate(button=>{button.onclick=()=>{location.hash='different-thread';};});
+ await assert.rejects(page.evaluate(()=>shareToOpenWebUIExpandGmailThread()),/thread changed/);pass('Navigation during expansion refuses stale capture');
+ await open();await page.locator('#native-expand').evaluate(button=>{button.onclick=()=>{};});
+ await assert.rejects(page.evaluate(()=>shareToOpenWebUIExpandGmailThread()),/did not finish expanding/);pass('No-op native control times out without claiming complete capture');
+ await writeFile(path.join(root,'test-results/gmail-expansion.json'),JSON.stringify({browser:context.browser().version(),results},null,2));
+}finally{await context.close();}

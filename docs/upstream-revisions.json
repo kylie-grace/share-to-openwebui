@@ -1,0 +1,33 @@
+{
+  "reviewed": "2026-12-08",
+  "projects": [
+    {
+      "name": "cpdown",
+      "commit": "fd782897b905d1024c6609edb205c956730e239d"
+    },
+    {
+      "name": "defuddle",
+      "commit": "aabdc3156a69a45a14fce20b9e4d6c6f571dfb0d"
+    },
+    {
+      "name": "obsidian-clipper",
+      "commit": "048e5ba7d392b580818da71da97f0eb82d1e9207"
+    },
+    {
+      "name": "readability",
+      "commit": "ab4027a8b37669745016869a37a504727992b2ba"
+    },
+    {
+      "name": "page-assist",
+      "commit": "4018e9171e01fe101ac303a1251bb46261d49975"
+    },
+    {
+      "name": "inboxsdk",
+      "commit": "ad7454c415af9eb98a91c33bf9560516ac61c976"
+    },
+    {
+      "name": "open-webui",
+      "commit": "91ea4e3421d1d8069f13d4a463fcb5986d94ea60"
+    }
+  ]
+}

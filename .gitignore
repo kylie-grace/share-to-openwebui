@@ -1,0 +1,12 @@
+node_modules/
+private/
+cache/
+temp/
+upstream/
+dist/
+releases/
+test-results/
+.env
+.env.*
+*.local.*
+*.log
